@@ -83,7 +83,7 @@ async function processFeed(url) {
 
         for (const attachment of attachments) {
             const url = attachment.path;
-            const filename = getFilePath(date, url.substring(url.lastIndexOf("/") + 1));
+            const filename = getFilePath(date, Path.basename(new URL(url).pathname));
 
             await LIMITER();
             downloadFileIfNotExists(url, filename);
